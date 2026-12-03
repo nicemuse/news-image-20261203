@@ -4,6 +4,7 @@ broadsheet image, following the winning 'type' found in the analysis.
 Deterministic: no randomness, no clock. Writes /output/entry.png when run
 under the harness, or ./entry.png locally (override with argv[1]).
 Data for the prototype day (Sat 28 Nov 2026) is taken from that day's
+Edition: news-image-20261203.
 winning entries, so the prototype can be compared like-for-like.
 """
 import sys, os
@@ -69,8 +70,8 @@ def center(s, y, font, fill=INK, cx=512):
 # stale items (Myanmar bus crash Sun 29 Nov, China space-weapon test
 # first reported 1 Dec, Spain election Sun 29 Nov) moved to DATE CHECK.
 DAY = "Thursday 3 December 2026"
-COUNTS = "45 DATED STORIES \u00b7 10 REGIONS \u00b7 18 FIELDS \u00b7 ALL FROM THU 3 DECEMBER 2026"
-SUBHEAD = "Kim ends his Beijing visit \u00b7 Kyiv counts 24 dead \u00b7 India votes on 850 seats"
+COUNTS = "45 DATED STORIES · 10 REGIONS · 18 FIELDS · ALL FROM THU 3 DECEMBER 2026"
+SUBHEAD = "Kim ends his Beijing visit · Kyiv counts 24 dead · India votes on 850 seats"
 PILLS = [("E. ASIA", 1), ("EUROPE", 10), ("MIDDLE EAST", 6), ("AFRICA", 6),
          ("N. AMERICA", 7), ("S. ASIA", 4), ("OCEANIA", 3), ("LATIN AM.", 3),
          ("SPACE", 2), ("WORLD", 3)]
@@ -78,119 +79,119 @@ TIMELINE = [("00:09", "Spotify Wrapped"), ("06:00", "Kyiv counts 24 dead"), ("08
             ("12:00", "Rajya Sabha votes"), ("14:00", "Gukesh Game 8"),
             ("18:00", "Heat grips Sydney"), ("20:14", "Clipper flyby")]
 NUMBERS = [("24", "dead across Ukraine"), ("224", "feared dead off Mauritania"),
-           ("363\u2013166", "Lok Sabha votes"), ("$96", "Brent crude a barrel"),
-           ("4.5\u20132.5", "Sindarov leads")]
+           ("363–166", "Lok Sabha votes"), ("$96", "Brent crude a barrel"),
+           ("4.5–2.5", "Sindarov leads")]
 
 # motif, region, place, tag, chip, headline, body, source, matters
 CARDS = [
- ("unity", "E. ASIA \u00b7 Beijing", "DIPLOMACY", "CONFIRMED", "FIRST IN 44 YEARS",
+ ("unity", "E. ASIA · Beijing", "DIPLOMACY", "CONFIRMED", "FIRST IN 44 YEARS",
   "Kim ends his Beijing visit, heads home",
   "First state visit since 1982 ends in talks and a banquet; Xi pledges closer ties. Kim's train left Tianjin late Wed.",
-  "Thu \u00b7 KCNA \u00b7 Yonhap",
+  "Thu · KCNA · Yonhap",
   "A first state visit by a Kim since 1982"),
- ("drone", "EUROPE \u00b7 Kyiv", "WAR", "CONFIRMED", "24 KILLED",
+ ("drone", "EUROPE · Kyiv", "WAR", "CONFIRMED", "24 KILLED",
   "Russian strikes kill 24 across Ukraine",
   "10 in Kyiv, 6 at a Kharkiv bus station; 90+ hurt. Drones damage the German embassy by the Opera.",
-  "Wed \u00b7 Reuters \u00b7 AP",
+  "Wed · Reuters · AP",
   "Kharkiv marks a day of mourning on Thursday"),
- ("court", "MIDDLE EAST \u00b7 Geneva", "UN REPORT", "OFFICIAL", "WAR CRIMES",
+ ("court", "MIDDLE EAST · Geneva", "UN REPORT", "OFFICIAL", "WAR CRIMES",
   "UN: Israel committed war crimes in Lebanon",
   "Report finds reasonable grounds; Hezbollah attacks also war crimes. Toll since March tops 4,000.",
-  "Tue \u00b7 UN OHCHR \u00b7 HRW",
+  "Tue · UN OHCHR · HRW",
   "The UN urges criminal investigations"),
- ("boat", "AFRICA \u00b7 Nouadhibou", "MIGRATION", "REPORTED", "224 FEARED DEAD",
+ ("boat", "AFRICA · Nouadhibou", "MIGRATION", "REPORTED", "224 FEARED DEAD",
   "Mauritania boat toll put at 224",
   "171 of 395 aboard survived; the Senegal-bound boat capsized off Nouadhibou. Toll rose through the day.",
-  "Tue \u00b7 BBC \u00b7 Reuters",
+  "Tue · BBC · Reuters",
   "The deadliest Atlantic crossing in years"),
- ("unity", "N. AMERICA \u00b7 Washington", "LAW", "CONFIRMED", "HOUSE 419\u20134",
+ ("unity", "N. AMERICA · Washington", "LAW", "CONFIRMED", "HOUSE 419–4",
   "Epstein files bill goes to Trump's desk",
   "Senate passes it unanimously, a day after the House voted 419-4. Survivors could sue over withheld files.",
-  "Wed \u00b7 AP \u00b7 NPR",
+  "Wed · AP · NPR",
   "Trump has not said if he will sign it"),
- ("vote_au", "S. ASIA \u00b7 New Delhi", "PARLIAMENT", "CONFIRMED", "850 SEATS",
+ ("vote_au", "S. ASIA · New Delhi", "PARLIAMENT", "CONFIRMED", "850 SEATS",
   "India votes on 850 seats today",
   "Rajya Sabha votes Thu; the Lok Sabha passed 363-166. The plan lifts the House ceiling to 850.",
-  "Thu \u00b7 The Hindu \u00b7 PTI",
+  "Thu · The Hindu · PTI",
   "A women's quota of a third of seats follows"),
- ("tanker", "MIDDLE EAST \u00b7 Hormuz", "ENERGY", "CONFIRMED", "BRENT $96",
+ ("tanker", "MIDDLE EAST · Hormuz", "ENERGY", "CONFIRMED", "BRENT $96",
   "Tanker hit in Hormuz; oil tops $96",
   "UKMTO: a projectile hit the LNG tanker Glasgow; crew safe. Iran claims two more tankers hit mines.",
-  "Wed \u00b7 Reuters \u00b7 UKMTO",
+  "Wed · Reuters · UKMTO",
   "The mine claims are unverified"),
- ("shield", "EUROPE \u00b7 Tallinn", "SECURITY", "CONFIRMED", "BORDER SHUT",
+ ("shield", "EUROPE · Tallinn", "SECURITY", "CONFIRMED", "BORDER SHUT",
   "Estonia shuts its Russia border",
   "All road crossings shut since Tue over sabotage plots blamed on Moscow; troops lay concrete barriers.",
-  "Tue \u00b7 AP \u00b7 ERR",
+  "Tue · AP · ERR",
   "Shut for at least six months"),
- ("crowd", "MIDDLE EAST \u00b7 Gaza", "STORM", "REPORTED", "20,000 TENTS",
+ ("crowd", "MIDDLE EAST · Gaza", "STORM", "REPORTED", "20,000 TENTS",
   "Storm floods 20,000 tents in Gaza",
   "Heavy rain swamps camps and hospital wards; fuel nearly out. The second storm in a month.",
-  "Wed \u00b7 Reuters \u00b7 Al Jazeera",
+  "Wed · Reuters · Al Jazeera",
   "Hospitals ration fuel for days"),
- ("unity", "MIDDLE EAST \u00b7 West Bank", "FAITH", "CONFIRMED", "POPE CONDEMNS",
+ ("unity", "MIDDLE EAST · West Bank", "FAITH", "CONFIRMED", "POPE CONDEMNS",
   "Pope calls church attacks 'racist'",
   "Settlers set fire to churches in Taybeh and Aboud and a monastery; Pope Leo condemns the attacks on Wed.",
-  "Wed \u00b7 Vatican \u00b7 Reuters",
+  "Wed · Vatican · Reuters",
   "Israel offers funds to rebuild Taybeh"),
- ("quake", "N. AMERICA \u00b7 California", "STORM", "CONFIRMED", "10.3IN OF RAIN",
+ ("quake", "N. AMERICA · California", "STORM", "CONFIRMED", "10.3IN OF RAIN",
   "California storm eases, 1 presumed dead",
   "Record rain floods Thousand Oaks; a 72-year-old is presumed dead in a Ventura debris flow.",
-  "Tue \u00b7 AP \u00b7 NWS",
+  "Tue · AP · NWS",
   "20,000 lost power at the peak"),
- ("cup", "EUROPE \u00b7 Geneva", "CHESS", "CONFIRMED", "SINDAROV 4.5\u20132.5",
+ ("cup", "EUROPE · Geneva", "CHESS", "CONFIRMED", "SINDAROV 4.5–2.5",
   "Gukesh faces must-win Game 8 today",
   "Game 7 drawn in 48 moves; Sindarov leads 4.5-2.5 at halfway. Gukesh has White in Game 8.",
-  "Wed \u00b7 FIDE \u00b7 Chess.com",
+  "Wed · FIDE · Chess.com",
   "Seven games left; 7.5 points wins"),
- ("space", "SPACE \u00b7 Earth flyby", "SPACE", "OFFICIAL", "20:14 UTC",
+ ("space", "SPACE · Earth flyby", "SPACE", "OFFICIAL", "20:14 UTC",
   "Clipper slingshots past Earth tonight",
   "NASA's Europa Clipper passes 3,200 km above Earth at 20:14 UTC, testing 9 instruments en route to Jupiter.",
-  "Thu \u00b7 NASA \u00b7 EarthSky",
+  "Thu · NASA · EarthSky",
   "Jupiter orbit follows in April 2030"),
 ]
 ALSO = [
- "Australia: heat grips east, Sydney's west 40\u00b0C \u00b7 BoM",
- "PNG votes 81-25 vs Bougainville independence \u00b7 RNZ",
- "Spain: PP 132 + Vox 52 = 184 \u2265 176 \u00b7 Reuters",
- "Huang faces Senate over Nvidia's China chips \u00b7 AP",
- "MSF condemns Gaza clinic strike, two staff dead \u00b7 AP",
- "Cape Town: 122 bodies in funeral fraud probe \u00b7 SAPS",
- "NATO aid to Ukraine totals \u20ac67bn, Rutte says \u00b7 NATO",
- "Rubio: Ukraine war may spread beyond Ukraine \u00b7 AP",
- "EU boards 'shadow-fleet' tanker off Oman \u00b7 BBC",
- "Russia claims 850 drones downed in huge raid \u00b7 Reuters",
- "Judge halts Fort Hood shooter's execution \u00b7 AP",
- "US top court split over assault-rifle bans \u00b7 BBC",
- "Spotify Wrapped: Bad Bunny tops the world \u00b7 Spotify",
- "Oxford Word of the Year: 'slopaganda' \u00b7 OUP",
- "India-NZ Test drawn; Rahul Player of Series \u00b7 ESPN",
- "South Africa beat Bangladesh by 6 wickets \u00b7 ESPN",
- "England seal T20I series 3-2 over Australia \u00b7 BBC",
- "Four Indian women in boxing World Cup finals \u00b7 TOI",
- "Uganda mourns singer Chameleone, dead at 47 \u00b7 BBC",
- "Dire-wolf pups join pack of five \u00b7 Colossal",
- "NASA: cucumbers beat melons in space tests \u00b7 NASA",
- "Australia GDP slows to 1.9% \u00b7 The West",
- "UK Parliament bans smart glasses on grounds \u00b7 BBC",
- "Court rejects Argentina Falklands oil bid \u00b7 Reuters",
- "Gambia: campaign ends; vote Sat, 1.15m voters \u00b7 AFP",
- "Pantone names 'Aqua Splash' 2027 colour \u00b7 Pantone",
- "Sensex falls as RBI decision looms \u00b7 BSE",
- "Gold $3,672; Bitcoin $59.1k \u00b7 Markets",
- "Mexico: opposition occupies electoral HQ \u00b7 AP",
- "Chile frees French athletes over geoglyph \u00b7 BBC",
- "New Jersey: two children and officer killed \u00b7 AP",
- "DR Congo halts cobalt exports; prices firm \u00b7 Reuters",
+ "Australia: heat grips east, Sydney's west 40°C · BoM",
+ "PNG votes 81-25 vs Bougainville independence · RNZ",
+ "Spain: PP 132 + Vox 52 = 184 ≥ 176 · Reuters",
+ "Huang faces Senate over Nvidia's China chips · AP",
+ "MSF condemns Gaza clinic strike, two staff dead · AP",
+ "Cape Town: 122 bodies in funeral fraud probe · SAPS",
+ "NATO aid to Ukraine totals €67bn, Rutte says · NATO",
+ "Rubio: Ukraine war may spread beyond Ukraine · AP",
+ "EU boards 'shadow-fleet' tanker off Oman · BBC",
+ "Russia claims 850 drones downed in huge raid · Reuters",
+ "Judge halts Fort Hood shooter's execution · AP",
+ "US top court split over assault-rifle bans · BBC",
+ "Spotify Wrapped: Bad Bunny tops the world · Spotify",
+ "Oxford Word of the Year: 'slopaganda' · OUP",
+ "India-NZ Test drawn; Rahul Player of Series · ESPN",
+ "South Africa beat Bangladesh by 6 wickets · ESPN",
+ "England seal T20I series 3-2 over Australia · BBC",
+ "Four Indian women in boxing World Cup finals · TOI",
+ "Uganda mourns singer Chameleone, dead at 47 · BBC",
+ "Dire-wolf pups join pack of five · Colossal",
+ "NASA: cucumbers beat melons in space tests · NASA",
+ "Australia GDP slows to 1.9% · The West",
+ "UK Parliament bans smart glasses on grounds · BBC",
+ "Court rejects Argentina Falklands oil bid · Reuters",
+ "Gambia: campaign ends; vote Sat, 1.15m voters · AFP",
+ "Pantone names 'Aqua Splash' 2027 colour · Pantone",
+ "Sensex falls as RBI decision looms · BSE",
+ "Gold $3,672; Bitcoin $59.1k · Markets",
+ "Mexico: opposition occupies electoral HQ · AP",
+ "Chile frees French athletes over geoglyph · BBC",
+ "New Jersey: two children and officer killed · AP",
+ "DR Congo halts cobalt exports; prices firm · Reuters",
 ]
-BANNERS = ["FIRST STATE VISIT IN 44 YEARS", "24 KILLED \u00b7 90+ HURT", "REASONABLE GROUNDS",
-           "171 OF 395 SURVIVED", "SENATE UNANIMOUS", "LOK SABHA 363\u2013166",
-           "GLASGOW HIT \u00b7 CREW SAFE", "SHUT INDEFINITELY", "20,000 TENTS FLOODED",
+BANNERS = ["FIRST STATE VISIT IN 44 YEARS", "24 KILLED · 90+ HURT", "REASONABLE GROUNDS",
+           "171 OF 395 SURVIVED", "SENATE UNANIMOUS", "LOK SABHA 363–166",
+           "GLASGOW HIT · CREW SAFE", "SHUT INDEFINITELY", "20,000 TENTS FLOODED",
            "TWO CHURCHES TORCHED", "10.3IN IN THOUSAND OAKS", "GAME 8 TODAY 15:00 CET",
            "3,200 KM ABOVE EARTH"]
-DATECHECK = ("Left out as other days' news: Buffett dies at 96 (Tue 1 Dec) \u00b7 Caine dies at 93 (Tue 1 Dec) \u00b7 "
-             "Alaska M7.4 quake (Sun 29 Nov) \u00b7 Myanmar bus crash (Sun 29 Nov) \u00b7 "
-             "China space-weapon test (first reported 1 Dec) \u00b7 Spain's election (Sun 29 Nov). "
+DATECHECK = ("Left out as other days' news: Buffett dies at 96 (Tue 1 Dec) · Caine dies at 93 (Tue 1 Dec) · "
+             "Alaska M7.4 quake (Sun 29 Nov) · Myanmar bus crash (Sun 29 Nov) · "
+             "China space-weapon test (first reported 1 Dec) · Spain's election (Sun 29 Nov). "
              "Still to come: the Rajya Sabha result and Gukesh Game 8.")
 PINS = {1: (66, 4), 2: (47, 3), 3: (50, 5), 4: (40, 7), 5: (9, 4), 6: (57, 5),
         7: (52, 6), 8: (46, 2), 9: (47, 6), 10: (48, 5), 11: (4, 4), 12: (44, 3), 13: (33, 8)}
@@ -198,9 +199,9 @@ PINS = {1: (66, 4), 2: (47, 3), 3: (50, 5), 4: (40, 7), 5: (9, 4), 6: (57, 5),
 TIMELINE_LABEL = "THURSDAY IN UTC"
 ALSO_TITLE = "ALSO ON THURSDAY 3 DECEMBER"
 FOOTER_NOTE = "Every story here happened, or was first reported, on Thursday 3 December 2026 (UTC), or was confirmed overnight into Thursday. No speculation shown as fact."
-PIN_LEGEND1 = "1 Beijing \u00b7 2 Kyiv \u00b7 3 Beirut \u00b7 4 Nouadhibou \u00b7 5 Washington \u00b7 6 New Delhi \u00b7 7 Hormuz"
-PIN_LEGEND2 = "8 Tallinn \u00b7 9 Gaza \u00b7 10 West Bank \u00b7 11 California \u00b7 12 Geneva \u00b7 13 Atlantic"
-PIN_COUNTS = "Europe 10 \u00b7 Mid. East 6 \u00b7 Asia 5 \u00b7 Americas 10 \u00b7 Africa 6 \u00b7 Oceania 3 \u00b7 Space 2 \u00b7 World 3"
+PIN_LEGEND1 = "1 Beijing · 2 Kyiv · 3 Beirut · 4 Nouadhibou · 5 Washington · 6 New Delhi · 7 Hormuz"
+PIN_LEGEND2 = "8 Tallinn · 9 Gaza · 10 West Bank · 11 California · 12 Geneva · 13 Atlantic"
+PIN_COUNTS = "Europe 10 · Mid. East 6 · Asia 5 · Americas 10 · Africa 6 · Oceania 3 · Space 2 · World 3"
 
 import types as _types
 _D = _types.SimpleNamespace(DAY=DAY, COUNTS=COUNTS, SUBHEAD=SUBHEAD, PILLS=PILLS, TIMELINE=TIMELINE, NUMBERS=NUMBERS, CARDS=CARDS, ALSO=ALSO, BANNERS=BANNERS, DATECHECK=DATECHECK, PINS=PINS, TIMELINE_LABEL=TIMELINE_LABEL, ALSO_TITLE=ALSO_TITLE, FOOTER_NOTE=FOOTER_NOTE, PIN_LEGEND1=PIN_LEGEND1, PIN_LEGEND2=PIN_LEGEND2, PIN_COUNTS=PIN_COUNTS)
@@ -609,7 +610,7 @@ for tag, desc in [("OFFICIAL", "an authority's own word"), ("CONFIRMED", "2+ out
     lx += tagw + 5
     txt(lx, ly + 1, desc, F(SANS, 8.5), GRAY)
     lx += tw(desc, F(SANS, 8.5)) + 14
-txt(1012, ly + 1, "~ approx. time \u00b7 all art drawn, not photographs", F(SANS, 8.5), GRAY, anchor="ra")
+txt(1012, ly + 1, "~ approx. time · all art drawn, not photographs", F(SANS, 8.5), GRAY, anchor="ra")
 txt(12, 970, FOOTER_NOTE,
     F(SANS, 8.5), GRAY)
 
