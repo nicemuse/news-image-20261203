@@ -69,17 +69,20 @@ def center(s, y, font, fill=INK, cx=512):
 # verified against live news the same morning. Consensus cards kept;
 # stale items (Myanmar bus crash Sun 29 Nov, China space-weapon test
 # first reported 1 Dec, Spain election Sun 29 Nov) moved to DATE CHECK.
+# Updated 2026-12-03 ~20:00 JST with the Rajya Sabha result (177–65,
+# first reported 09:14 UTC); Gukesh Game 8 and the Clipper flyby are
+# still to come and stay in DATE CHECK.
 DAY = "Thursday 3 December 2026"
 COUNTS = "45 DATED STORIES · 10 REGIONS · 18 FIELDS · ALL FROM THU 3 DECEMBER 2026"
-SUBHEAD = "Kim ends his Beijing visit · Kyiv counts 24 dead · India votes on 850 seats"
+SUBHEAD = "Kim ends his Beijing visit · Kyiv counts 24 dead · India passes 850-seat plan"
 PILLS = [("E. ASIA", 1), ("EUROPE", 10), ("MIDDLE EAST", 6), ("AFRICA", 6),
          ("N. AMERICA", 7), ("S. ASIA", 4), ("OCEANIA", 3), ("LATIN AM.", 3),
          ("SPACE", 2), ("WORLD", 3)]
 TIMELINE = [("00:09", "Spotify Wrapped"), ("06:00", "Kyiv counts 24 dead"), ("08:00", "Kim heads home"),
-            ("12:00", "Rajya Sabha votes"), ("14:00", "Gukesh Game 8"),
+            ("09:14", "Rajya Sabha passes bill"), ("14:00", "Gukesh Game 8"),
             ("18:00", "Heat grips Sydney"), ("20:14", "Clipper flyby")]
 NUMBERS = [("24", "dead across Ukraine"), ("224", "feared dead off Mauritania"),
-           ("363–166", "Lok Sabha votes"), ("$96", "Brent crude a barrel"),
+           ("177–65", "Rajya Sabha votes"), ("$96", "Brent crude a barrel"),
            ("4.5–2.5", "Sindarov leads")]
 
 # motif, region, place, tag, chip, headline, body, source, matters
@@ -109,9 +112,9 @@ CARDS = [
   "Senate passes it unanimously, a day after the House voted 419-4. Survivors could sue over withheld files.",
   "Wed · AP · NPR",
   "Trump has not said if he will sign it"),
- ("vote_au", "S. ASIA · New Delhi", "PARLIAMENT", "CONFIRMED", "850 SEATS",
-  "India votes on 850 seats today",
-  "Rajya Sabha votes Thu; the Lok Sabha passed 363-166. The plan lifts the House ceiling to 850.",
+ ("vote_au", "S. ASIA · New Delhi", "PARLIAMENT", "CONFIRMED", "177–65",
+  "Rajya Sabha passes 850-seat plan",
+  "177–65 in the Upper House; the Lok Sabha passed 363-166 Tue. Now needs half the states to ratify.",
   "Thu · The Hindu · PTI",
   "A women's quota of a third of seats follows"),
  ("tanker", "MIDDLE EAST · Hormuz", "ENERGY", "CONFIRMED", "BRENT $96",
@@ -185,14 +188,14 @@ ALSO = [
  "DR Congo halts cobalt exports; prices firm · Reuters",
 ]
 BANNERS = ["FIRST STATE VISIT IN 44 YEARS", "24 KILLED · 90+ HURT", "REASONABLE GROUNDS",
-           "171 OF 395 SURVIVED", "SENATE UNANIMOUS", "LOK SABHA 363–166",
+           "171 OF 395 SURVIVED", "SENATE UNANIMOUS", "RAJYA SABHA 177–65",
            "GLASGOW HIT · CREW SAFE", "SHUT INDEFINITELY", "20,000 TENTS FLOODED",
            "TWO CHURCHES TORCHED", "10.3IN IN THOUSAND OAKS", "GAME 8 TODAY 15:00 CET",
            "3,200 KM ABOVE EARTH"]
 DATECHECK = ("Left out as other days' news: Buffett dies at 96 (Tue 1 Dec) · Caine dies at 93 (Tue 1 Dec) · "
              "Alaska M7.4 quake (Sun 29 Nov) · Myanmar bus crash (Sun 29 Nov) · "
              "China space-weapon test (first reported 1 Dec) · Spain's election (Sun 29 Nov). "
-             "Still to come: the Rajya Sabha result and Gukesh Game 8.")
+             "Still to come: Gukesh Game 8 and the Clipper flyby tonight.")
 PINS = {1: (66, 4), 2: (47, 3), 3: (50, 5), 4: (40, 7), 5: (9, 4), 6: (57, 5),
         7: (52, 6), 8: (46, 2), 9: (47, 6), 10: (48, 5), 11: (4, 4), 12: (44, 3), 13: (33, 8)}
 
