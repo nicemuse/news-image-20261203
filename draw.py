@@ -70,8 +70,9 @@ def center(s, y, font, fill=INK, cx=512):
 # stale items (Myanmar bus crash Sun 29 Nov, China space-weapon test
 # first reported 1 Dec, Spain election Sun 29 Nov) moved to DATE CHECK.
 # Updated 2026-12-03 ~20:00 JST with the Rajya Sabha result (177–65,
-# first reported 09:14 UTC); Gukesh Game 8 and the Clipper flyby are
-# still to come and stay in DATE CHECK.
+# first reported 09:14 UTC). Final refresh 2026-12-05 ~06:00 JST:
+# Gukesh Game 8 drawn in 41 moves (Sindarov leads 5–3) and the Clipper
+# flyby completed at 3,228 km; both moved out of DATE CHECK.
 DAY = "Thursday 3 December 2026"
 COUNTS = "45 DATED STORIES · 10 REGIONS · 18 FIELDS · ALL FROM THU 3 DECEMBER 2026"
 SUBHEAD = "Kim ends his Beijing visit · Kyiv counts 24 dead · India passes 850-seat plan"
@@ -79,11 +80,11 @@ PILLS = [("E. ASIA", 1), ("EUROPE", 10), ("MIDDLE EAST", 6), ("AFRICA", 6),
          ("N. AMERICA", 7), ("S. ASIA", 4), ("OCEANIA", 3), ("LATIN AM.", 3),
          ("SPACE", 2), ("WORLD", 3)]
 TIMELINE = [("00:09", "Spotify Wrapped"), ("06:00", "Kyiv counts 24 dead"), ("08:00", "Kim heads home"),
-            ("09:14", "Rajya Sabha passes bill"), ("14:00", "Gukesh Game 8"),
+            ("09:14", "Rajya Sabha passes bill"), ("14:00", "Game 8 drawn"),
             ("18:00", "Heat grips Sydney"), ("20:14", "Clipper flyby")]
 NUMBERS = [("24", "dead across Ukraine"), ("224", "feared dead off Mauritania"),
            ("177–65", "Rajya Sabha votes"), ("$96", "Brent crude a barrel"),
-           ("4.5–2.5", "Sindarov leads")]
+           ("5–3", "Sindarov leads")]
 
 # motif, region, place, tag, chip, headline, body, source, matters
 CARDS = [
@@ -142,14 +143,14 @@ CARDS = [
   "Record rain floods Thousand Oaks; a 72-year-old is presumed dead in a Ventura debris flow.",
   "Tue · AP · NWS",
   "20,000 lost power at the peak"),
- ("cup", "EUROPE · Geneva", "CHESS", "CONFIRMED", "SINDAROV 4.5–2.5",
-  "Gukesh faces must-win Game 8 today",
-  "Game 7 drawn in 48 moves; Sindarov leads 4.5-2.5 at halfway. Gukesh has White in Game 8.",
-  "Wed · FIDE · Chess.com",
-  "Seven games left; 7.5 points wins"),
+ ("cup", "EUROPE · Geneva", "CHESS", "CONFIRMED", "SINDAROV 5–3",
+  "Game 8 drawn; Sindarov leads 5–3",
+  "Drawn in 41 moves; Sindarov leads 5-3 with six games left. Gukesh still winless; Game 9 is Friday.",
+  "Thu · FIDE · Chess.com",
+  "Six games left; 7.5 points wins"),
  ("space", "SPACE · Earth flyby", "SPACE", "OFFICIAL", "20:14 UTC",
-  "Clipper slingshots past Earth tonight",
-  "NASA's Europa Clipper passes 3,200 km above Earth at 20:14 UTC, testing 9 instruments en route to Jupiter.",
+  "Clipper slingshots past Earth",
+  "NASA's Europa Clipper passed 3,228 km above Earth at 20:14 UTC, testing 9 instruments en route to Jupiter.",
   "Thu · NASA · EarthSky",
   "Jupiter orbit follows in April 2030"),
 ]
@@ -190,12 +191,12 @@ ALSO = [
 BANNERS = ["FIRST STATE VISIT IN 44 YEARS", "24 KILLED · 90+ HURT", "REASONABLE GROUNDS",
            "171 OF 395 SURVIVED", "SENATE UNANIMOUS", "RAJYA SABHA 177–65",
            "GLASGOW HIT · CREW SAFE", "SHUT INDEFINITELY", "20,000 TENTS FLOODED",
-           "TWO CHURCHES TORCHED", "10.3IN IN THOUSAND OAKS", "GAME 8 TODAY 15:00 CET",
-           "3,200 KM ABOVE EARTH"]
+           "TWO CHURCHES TORCHED", "10.3IN IN THOUSAND OAKS", "GAME 8 DRAWN IN 41 MOVES",
+           "3,228 KM ABOVE EARTH"]
 DATECHECK = ("Left out as other days' news: Buffett dies at 96 (Tue 1 Dec) · Caine dies at 93 (Tue 1 Dec) · "
              "Alaska M7.4 quake (Sun 29 Nov) · Myanmar bus crash (Sun 29 Nov) · "
              "China space-weapon test (first reported 1 Dec) · Spain's election (Sun 29 Nov). "
-             "Still to come: Gukesh Game 8 and the Clipper flyby tonight.")
+             "Confirmed late Thu: Gukesh Game 8 drawn, Sindarov leads 5–3; Clipper flew by at 3,228 km.")
 PINS = {1: (66, 4), 2: (47, 3), 3: (50, 5), 4: (40, 7), 5: (9, 4), 6: (57, 5),
         7: (52, 6), 8: (46, 2), 9: (47, 6), 10: (48, 5), 11: (4, 4), 12: (44, 3), 13: (33, 8)}
 
